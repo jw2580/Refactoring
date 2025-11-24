@@ -33,12 +33,7 @@ public class StatementPrinter {
             final int amount = getAmount(performance);
 
             // add volume credits
-            volumeCredits += Math.max(performance.getAudience()
-                    - Constants.BASE_VOLUME_CREDIT_THRESHOLD, 0);
-            // add extra credit for every five comedy attendees
-            if ("comedy".equals(getPlay(performance).getType())) {
-                volumeCredits += performance.getAudience() / Constants.COMEDY_EXTRA_VOLUME_FACTOR;
-            }
+            volumeCredits += getVolumeCredits(performance);
 
             // print line for this order
             result.append(String.format("  %s: %s (%s seats)%n", getPlay(performance).getName(),
@@ -54,6 +49,16 @@ public class StatementPrinter {
     private Play getPlay(Performance performance) {
         return plays.get(performance.getPlayID());
     }
+
+    private int getVolumeCredits(Performance performance) {
+        int volumeCredits = Math.max(performance.getAudience()
+                - Constants.BASE_VOLUME_CREDIT_THRESHOLD, 0);
+        if ("comedy".equals(getPlay(performance).getType())) {
+            volumeCredits += performance.getAudience() / Constants.COMEDY_EXTRA_VOLUME_FACTOR;
+        }
+        return volumeCredits;
+    }
+
     private int getAmount(Performance performance) {
         int result;
         switch (getPlay(performance).getType()) {
