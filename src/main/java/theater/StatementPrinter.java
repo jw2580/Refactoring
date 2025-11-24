@@ -33,8 +33,8 @@ public class StatementPrinter {
                     usd(amount), performance.getAudience()));
         }
 
-        int totalAmount = getTotalAmount();
-        int volumeCredits = getTotalVolumeCredits();
+        final int totalAmount = getTotalAmount();
+        final int volumeCredits = getTotalVolumeCredits();
         result.append(String.format("Amount owed is %s%n",
                 usd(totalAmount)));
         result.append(String.format("You earned %s credits%n", volumeCredits));
