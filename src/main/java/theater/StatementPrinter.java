@@ -22,22 +22,19 @@ public class StatementPrinter {
      * @throws RuntimeException if one of the play types is not known
      */
     public String statement() {
-        int totalAmount = 0;
-        int volumeCredits = 0;
         final StringBuilder result = new StringBuilder(
                 "Statement for " + invoice.getCustomer() + System.lineSeparator());
 
         for (final Performance performance : invoice.getPerformances()) {
             final int amount = getAmount(performance);
 
-            // add volume credits
-            volumeCredits += getVolumeCredits(performance);
-
             // print line for this order
             result.append(String.format("  %s: %s (%s seats)%n", getPlay(performance).getName(),
                     usd(amount), performance.getAudience()));
-            totalAmount += amount;
         }
+
+        int totalAmount = getTotalAmount();
+        int volumeCredits = getTotalVolumeCredits();
         result.append(String.format("Amount owed is %s%n",
                 usd(totalAmount)));
         result.append(String.format("You earned %s credits%n", volumeCredits));
@@ -80,6 +77,22 @@ public class StatementPrinter {
                 throw new RuntimeException(String.format("unknown type: %s", getPlay(performance).getType()));
         }
         return result;
+    }
+
+    private int getTotalVolumeCredits() {
+        int volumeCredits = 0;
+        for (final Performance performance : invoice.getPerformances()) {
+            volumeCredits += getVolumeCredits(performance);
+        }
+        return volumeCredits;
+    }
+
+    private int getTotalAmount() {
+        int totalAmount = 0;
+        for (final Performance performance : invoice.getPerformances()) {
+            totalAmount += getAmount(performance);
+        }
+        return totalAmount;
     }
 
     private String usd(int amount) {
